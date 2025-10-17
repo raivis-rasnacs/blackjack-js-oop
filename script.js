@@ -1,0 +1,94 @@
+class Card {
+    constructor(value, sign) {
+        this.value = value;
+        this.sign = sign;
+    }
+
+    // TODO: te būs kāršu metodes
+}
+
+class CardDeck {
+    constructor(size) {
+        this.cards = []
+        this.values = [2, 3, 4, 5, 6, 7, 8, 9, 10, "J", "Q", "K", "A"];
+        this.signs = ["♠", "♥", "♦", "♣"];
+    }
+
+    dealCards() {
+        for (let i = 0; i <= this.values.length - 1; i++) {
+            for (let j = 0; j <= this.signs.length - 1; j++) {
+                this.cards.push(
+                    new Card(this.values[i], this.signs[j])
+                    )
+            }
+        }
+    }
+
+    shuffleDeck() {
+        // make a copy if you don't want to modify the original array
+        const newDeck = this.cards.slice(); 
+      
+        for (let i = newDeck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1)); // pick a random index from 0 to i
+          [newDeck[i], newDeck[j]] = [newDeck[j], newDeck[i]];  // swap elements
+        }
+      
+        this.cards = newDeck;
+      }
+
+    showCards() {
+        
+    }
+
+    dealInitialCards(player) {
+        const max = this.cards.length - 1;
+        const min = 0;
+
+        var oneCardIndex = Math.floor(Math.random() * (max - min + 1)) + min;
+        var otherCardIndex = Math.floor(Math.random() * (max - min + 1)) + min;
+        console.log(oneCardIndex, otherCardIndex);
+
+        while (oneCardIndex == otherCardIndex) {
+            otherCardIndex = Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        player.hand.push(this.cards[oneCardIndex]);
+        player.hand.push(this.cards[otherCardIndex]);
+    }
+}
+
+class Player {
+    constructor(username, order) {
+        this.username = username;
+        this.order = order;
+        this.hand = [];
+        this.active = true;
+    }
+
+    pickNextCard() {
+
+    }
+
+    stay() {
+        this.active = false;
+    }
+
+    showCards() {
+        for (i = 0; i <= this.hand.length - 1; i++) {
+            const cardElement = document.createElement("p");
+            cardElement.textContent = this.hand[i].value + this.hand[i].sign;
+            document.body.append(cardElement);
+        }
+    }
+}
+
+blackJackDeck = new CardDeck(52);
+blackJackDeck.dealCards();
+blackJackDeck.shuffleDeck();
+
+player1 = new Player("gamer1", 1);
+blackJackDeck.dealInitialCards(player1);
+
+player1.showCards();
+
+
