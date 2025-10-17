@@ -37,7 +37,7 @@ class CardDeck {
       }
 
     showCards() {
-        
+        console.log(this.cards);
     }
 
     dealInitialCards(player) {
@@ -46,14 +46,27 @@ class CardDeck {
 
         var oneCardIndex = Math.floor(Math.random() * (max - min + 1)) + min;
         var otherCardIndex = Math.floor(Math.random() * (max - min + 1)) + min;
-        console.log(oneCardIndex, otherCardIndex);
 
         while (oneCardIndex == otherCardIndex) {
             otherCardIndex = Math.floor(Math.random() * (max - min + 1)) + min;
         }
 
+        player.hand = [];
+
         player.hand.push(this.cards[oneCardIndex]);
         player.hand.push(this.cards[otherCardIndex]);
+
+        if (oneCardIndex > otherCardIndex) {
+            this.cards.splice(oneCardIndex, 1);
+            this.cards.splice(otherCardIndex, 1);
+        }
+        else {
+            this.cards.splice(otherCardIndex, 1);
+            this.cards.splice(oneCardIndex, 1);
+        }
+
+        player1.showCards();
+        this.showCards();
     }
 }
 
@@ -74,21 +87,27 @@ class Player {
     }
 
     showCards() {
-        for (i = 0; i <= this.hand.length - 1; i++) {
+        var handDiv = document.getElementById("hand");
+        var paragraphs = handDiv.querySelectorAll("p");
+
+        paragraphs.forEach(function(p) {
+            p.remove();
+        });
+        for (let i = 0; i <= this.hand.length - 1; i++) {
             const cardElement = document.createElement("p");
             cardElement.textContent = this.hand[i].value + this.hand[i].sign;
-            document.body.append(cardElement);
+            handDiv.append(cardElement);
         }
     }
 }
+
+
 
 blackJackDeck = new CardDeck(52);
 blackJackDeck.dealCards();
 blackJackDeck.shuffleDeck();
 
 player1 = new Player("gamer1", 1);
-blackJackDeck.dealInitialCards(player1);
-
-player1.showCards();
+//blackJackDeck.dealInitialCards(player1);
 
 
