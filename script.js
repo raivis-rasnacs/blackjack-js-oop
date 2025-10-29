@@ -44,9 +44,11 @@ class CardDeck {
         const max = this.cards.length - 1;
         const min = 0;
 
+        // divi indeksi
         var oneCardIndex = Math.floor(Math.random() * (max - min + 1)) + min;
         var otherCardIndex = Math.floor(Math.random() * (max - min + 1)) + min;
 
+        // pārģenerē indeksu
         while (oneCardIndex == otherCardIndex) {
             otherCardIndex = Math.floor(Math.random() * (max - min + 1)) + min;
         }
@@ -79,11 +81,34 @@ class Player {
     }
 
     pickNextCard() {
+        var skaits = blackJackDeck.cards.length - 1;
+        var indekss = Math.floor(Math.random() * (skaits - 0 + 1)) + 0;
 
+        this.hand.push(blackJackDeck.cards[indekss]);
+
+        blackJackDeck.cards.splice(indekss, 1);
+        console.log(blackJackDeck.cards);
+
+        this.showCards();
     }
 
     stay() {
         this.active = false;
+
+        var summa = 0;
+
+        for (let card of this.hand) {
+            if (card.value >= 2 || card.value <= 10) {
+                summa += card.value;
+            }
+            else if (card.value == "J" || card.value == "K" || card.value == "Q") {
+                summa += 10;
+            }
+            else {
+                summa += 1;
+            }
+        }
+        document.write()
     }
 
     showCards() {
