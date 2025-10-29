@@ -40,7 +40,16 @@ class CardDeck {
         console.log(this.cards);
     }
 
+    reset() {
+        this.cards = [];
+        this.dealCards();
+        this.shuffleDeck();
+    }
+
     dealInitialCards(player) {
+        blackJackDeck.reset();
+        document.getElementById("points").textContent = "";
+
         const max = this.cards.length - 1;
         const min = 0;
 
@@ -69,6 +78,8 @@ class CardDeck {
 
         player1.showCards();
         this.showCards();
+
+        document.getElementById("pickNextButton").disabled = false;
     }
 }
 
@@ -108,7 +119,14 @@ class Player {
                 summa += 1;
             }
         }
-        document.write()
+        document.getElementById("points").textContent = summa;
+        if (summa <= 21) {
+            document.getElementById("points").style.color = "green";
+        }
+        else {
+            document.getElementById("points").style.color = "red";
+        }
+        document.getElementById("pickNextButton").disabled = true;
     }
 
     showCards() {
@@ -118,10 +136,19 @@ class Player {
         paragraphs.forEach(function(p) {
             p.remove();
         });
-        for (let i = 0; i <= this.hand.length - 1; i++) {
+        // deprecated code
+        /*for (let i = 0; i <= this.hand.length - 1; i++) {
             const cardElement = document.createElement("p");
             cardElement.textContent = this.hand[i].value + this.hand[i].sign;
             handDiv.append(cardElement);
+        }*/
+
+        for (let i = 0; i <= this.hand.length - 1; i++) {
+            document.getElementById("hand").insertAdjacentHTML(
+                "beforeEnd", `<div class="card">
+                <div class="value">${this.hand[i].value}</div>
+                <span class="sign">${this.hand[i].sign}</span>
+                </div>`)
         }
     }
 }
